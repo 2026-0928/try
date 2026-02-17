@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Qalbeessaa Shibo | Professional Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(-45deg, #3498db, #1abc9c, #9b59b6, #2c3e50);
+      background-size: 400% 400%;
+      animation: gradientMove 10s ease infinite;
+      color: white;
+      transition: 0.5s;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .dark {
+      background: #111 !important;
+      color: white;
+    }
+
+    .container {
+      width: 95%;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .navbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(0,0,0,0.3);
+      padding: 15px;
+      border-radius: 8px;
+      position: sticky;
+      top: 0;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .navbar a.active {
+      border-bottom: 2px solid yellow;
+    }
+
+    #mainTitle {
+      text-align: center;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .btn {
+      padding: 10px 15px;
+      background: white;
+      color: #2c3e50;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 5px 0;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      box-shadow: 0 0 15px white;
+      transform: scale(1.1);
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.2);
+      padding: 20px;
+      border-radius: 10px;
+      transition: 0.4s;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .card:hover {
+      transform: rotateY(5deg) scale(1.05);
+    }
+
+    .progress {
+      background: #eee;
+      border-radius: 5px;
+    }
+
+    .progress-bar {
+      height: 20px;
+      width: 0%;
+      background: #16a085;
+      border-radius: 5px;
+      transition: 1s;
+    }
+
+    .counter {
+      font-size: 2em;
+      font-weight: bold;
+    }
+
+    #loader {
+      border: 6px solid #f3f3f3;
+      border-top: 6px solid #3498db;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+    }
+
+    .modal-content {
+      background-color: white;
+      color: black;
+      margin: 15% auto;
+      padding: 20px;
+      width: 80%;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .close {
+      float: right;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    @media (min-width: 600px) {
+      .grid-container { grid-template-columns: repeat(2,1fr); }
+      .navbar { flex-direction: row; justify-content: center; }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-container { grid-template-columns: repeat(3,1fr); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div id="loader"></div>
+
+<div class="container">
+
+  <div class="navbar">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#github">GitHub</a>
+    <a href="#weather">Weather</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <h1 id="mainTitle">Qalbeessaa Shibo</h1>
+  <h3 id="greeting"></h3>
+
+  <button class="btn" onclick="toggleDark()">Toggle Dark Mode</button>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I am learning HTML, CSS, and JavaScript step by step and building real projects.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid-container">
+      <div class="card" onclick="openModal('Portfolio Website','Built with HTML, CSS, and JS.')">Portfolio Website</div>
+      <div class="card" onclick="openModal('JavaScript Game','Interactive browser game using JS.')">JavaScript Game</div>
+      <div class="card" onclick="openModal('Responsive Layout','Mobile-first responsive design project.')">Responsive Layout</div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+
+    <p>HTML</p>
+    <div class="progress"><div class="progress-bar" data-progress="90%"></div></div>
+
+    <p>CSS</p>
+    <div class="progress"><div class="progress-bar" data-progress="80%"></div></div>
+
+    <p>JavaScript</p>
+    <div class="progress"><div class="progress-bar" data-progress="70%"></div></div>
+
+    <h2>Stats</h2>
+    <div class="counter" data-target="120">0</div>
+    <div class="counter" data-target="50">0</div>
+  </section>
+
+  <!-- WEEK 14: GITHUB -->
+  <section id="github">
+    <h2>My GitHub Projects (Live)</h2>
+    <button class="btn" onclick="loadGitHub()">Load My Projects</button>
+    <div id="githubProjects"></div>
+  </section>
+
+  <!-- WEEK 14: WEATHER -->
+  <section id="weather">
+    <h2>Live Weather</h2>
+    <input type="text" id="cityInput" placeholder="Enter city name">
+    <button class="btn" onclick="getWeather()">Check Weather</button>
+    <div id="weatherResult"></div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <input type="text" placeholder="Your Name"><br><br>
+    <input type="email" placeholder="Your Email"><br><br>
+    <button class="btn" onclick="validateForm()">Send Message</button>
+  </section>
+
+</div>
+
+<!-- Modal -->
+<div id="projectModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDescription"></p>
+  </div>
+</div>
+
+<script>
+
+/* LOADER */
+window.addEventListener("load", function() {
+  document.getElementById("loader").style.display = "none";
+
+  document.querySelectorAll(".progress-bar").forEach(bar => {
+    bar.style.width = bar.dataset.progress;
+  });
+
+  if(localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+  }
+});
+
+/* DARK MODE */
+function toggleDark() {
+  document.body.classList.toggle("dark");
+  localStorage.setItem("theme",
+    document.body.classList.contains("dark") ? "dark" : "light"
+  );
+}
+
+/* MODAL */
+function openModal(title, description) {
+  document.getElementById("modalTitle").innerText = title;
+  document.getElementById("modalDescription").innerText = description;
+  document.getElementById("projectModal").style.display = "block";
+}
+
+document.querySelector(".close").onclick = function() {
+  document.getElementById("projectModal").style.display = "none";
+}
+
+/* FORM VALIDATION */
+function validateForm() {
+  const email = document.querySelector("input[type='email']").value;
+  const pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+  if(!email.match(pattern)) {
+    alert("Please enter a valid email address.");
+  } else {
+    alert("Message sent successfully!");
+  }
+}
+
+/* GREETING */
+const hour = new Date().getHours();
+let greetingText;
+if(hour < 12) greetingText = "Good Morning ☀️";
+else if(hour < 18) greetingText = "Good Afternoon 🌤";
+else greetingText = "Good Evening 🌙";
+document.getElementById("greeting").innerText = greetingText;
+
+/* COUNTERS */
+document.querySelectorAll(".counter").forEach(counter => {
+  const updateCount = () => {
+    const target = +counter.dataset.target;
+    const count = +counter.innerText;
+    const increment = target / 100;
+    if(count < target) {
+      counter.innerText = Math.ceil(count + increment);
+      setTimeout(updateCount, 20);
+    } else {
+      counter.innerText = target;
+    }
+  };
+  updateCount();
+});
+
+/* WEEK 14 — GITHUB API */
+async function loadGitHub() {
+  const username = "octocat"; // replace with your GitHub username
+  const url = `https://api.github.com/users/${username}/repos`;
+  const container = document.getElementById("githubProjects");
+  container.innerHTML = "Loading projects...";
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("GitHub API error");
+    const data = await response.json();
+
+    container.innerHTML = "";
+    data.slice(0,5).forEach(repo => {
+      const div = document.createElement("div");
+      div.classList.add("card");
+      div.innerHTML = `
+        <h3>${repo.name}</h3>
+        <p>${repo.description || "No description"}</p>
+        <a href="${repo.html_url}" target="_blank">View Project</a>
+      `;
+      container.appendChild(div);
+    });
+
+  } catch (error) {
+    container.innerHTML = "Failed to load projects.";
+  }
+}
+
+/* WEEK 14 — WEATHER API */
+async function getWeather() {
+  const city = document.getElementById("cityInput").value;
+  const apiKey = "YOUR_API_KEY"; // get from openweathermap.org
+  const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+  const result = document.getElementById("weatherResult");
+  result.innerHTML = "Loading weather...";
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("City not found");
+    const data = await response.json();
+
+    result.innerHTML = `
+      <h3>${data.name}</h3>
+      <p>Temperature: ${data.main.temp}°C</p>
+      <p>Condition: ${data.weather[0].description}</p>
+    `;
+  } catch (error) {
+    result.innerHTML = "Could not fetch weather.";
+  }
+}
+
+</script>
+
+</body>
+</html>
